@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medida Certa – Piso, Parede e Pintura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10202e;--navy:#1e3a52;--green:#1f9d63;--greenbg:#e4f3ea;--bg:#f2efe9;--card:#fffdf9;--line:#ddd6c8;--red:#d23a2a;--amber:#c98a12;--mut:#5b6b78}
+@media (prefers-color-scheme:dark){:root{--ink:#eef2f5;--navy:#6fa3c8;--green:#38c283;--greenbg:#173a2a;--bg:#0f1a24;--card:#17252f;--line:#2b3b48;--red:#ff6b58;--amber:#e3ae45;--mut:#9fb0bd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0;letter-spacing:.2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#10202e;color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--green);display:grid;place-items:center;font:700 20px 'Barlow Condensed'}
+.brand h1{font-size:24px}.brand small{display:block;color:#9fb6c8;font-size:12px;margin-top:-2px}
+nav{display:flex;gap:4px;max-width:760px;margin:10px auto 0;overflow-x:auto}
+nav button{flex:1;min-width:76px;border:0;background:transparent;color:#b9cad7;font:600 15px Inter;padding:10px 6px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:#fff;border-color:var(--green)}
+nav .cnt{background:var(--green);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:3px}
+main{max-width:760px;margin:0 auto;padding:16px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:22px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:4px;padding:11px 10px;font:500 16px Inter;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:transparent}
+.row{margin-bottom:10px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 16px;font:700 16px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.4px;background:var(--green);color:#06210f;cursor:pointer;text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.full{width:100%}
+.big{font:700 44px/1 'Barlow Condensed';color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.stat{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font:700 28px/1.1 'Barlow Condensed';color:var(--navy)}.stat span{font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:600}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.ok{background:var(--greenbg);color:var(--green)}.warn{background:#fdf0d4;color:#8a5d00}.bad{background:#fde3df;color:var(--red)}
+.good{background:var(--greenbg);color:var(--ink);border-left:4px solid var(--green);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
+.note{font-size:12.5px;color:var(--mut);margin-top:8px}
+svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.x{background:none;border:0;color:var(--red);font-size:20px;cursor:pointer;padding:0 6px}
+.total{display:flex;justify-content:space-between;font:700 26px 'Barlow Condensed';padding-top:10px}
+textarea{min-height:190px;font:14px/1.4 Inter}
+.tag{display:inline-block;font-size:11px;background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:1px 7px;color:var(--mut);margin-bottom:8px}
+</style>
+<header>
+  <div class="brand"><div class="logo">M</div><div><h1>Medida Certa</h1><small>Piso · Parede · Pintura</small></div></div>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-t="piso" aria-selected="true">Piso</button>
+    <button role="tab" data-t="parede" aria-selected="false">Parede</button>
+    <button role="tab" data-t="forro" aria-selected="false">Forro</button>
+    <button role="tab" data-t="tinta" aria-selected="false">Pintura</button>
+    <button role="tab" data-t="orc" aria-selected="false">Orçamento<span class="cnt" id="cnt">0</span></button>
+  </nav>
+</header>
+<main>
+
+<section id="piso">
+<style>#piso .tools{display:flex;gap:10px;align-items:end}</style>
+<div class="card">
+  <span class="tag">Valores de exemplo, troque pelos seus</span>
+  <h2>Cômodo e peça</h2>
+  <div class="grid row">
+    <label>Largura do cômodo (m)<input id="pL" inputmode="decimal" value="4,60"></label>
+    <label>Comprimento (m)<input id="pC" inputmode="decimal" value="3,70"></label>
+  </div>
+  <div class="grid row">
+    <label>Tamanho da peça (cm)
+      <select id="pTam">
+        <option>45x45</option><option>60x60</option><option>70x70</option><option>80x80</option><option selected>90x90</option><option>60x120</option><option>120x120</option>
+      </select></label>
+    <label>m² por caixa (veja na caixa)<input id="pBox" inputmode="decimal" value="2,43"></label>
+  </div>
+  <div class="grid3 row">
+    <label>Junta (mm)<input id="pJ" inputmode="decimal" value="3"></label>
+    <label>Filete mínimo (cm)<input id="pMin" inputmode="decimal" value="10"></label>
+    <label>Perda (%)<input id="pPerda" inputmode="decimal" value="5"></label>
+  </div>
+  <div class="grid row">
+    <label>Preço da peça (R$/m²)<input id="pPreco" inputmode="decimal" placeholder="opcional"></label>
+    <label>Assentamento (R$/m²)<input id="pServ" inputmode="decimal" placeholder="opcional"></label>
+  </div>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pGira" style="width:auto;margin:0"> Girar a peça (para 60x120 e similares)</label>
+</div>
+
+<div class="card">
+  <h2>Por onde começar?</h2>
+  <div class="grid row">
+    <label>Largura<select id="m1"><option value="auto">Melhor (automático)</option><option value="wall">Pela parede</option><option value="piece">Centro da peça</option><option value="joint">Centro da junta</option></select></label>
+    <label>Comprimento<select id="m2"><option value="auto">Melhor (automático)</option><option value="wall">Pela parede</option><option value="piece">Centro da peça</option><option value="joint">Centro da junta</option></select></label>
+  </div>
+  <div id="pOpts"></div>
+</div>
+
+<div class="card">
+  <h2>Paginação</h2>
+  <div id="pSvg"></div>
+  <p class="note">Laranja: peça cortada. Vermelho: filete (menor que o mínimo). Desenho de referência: confira o esquadro na obra.</p>
+</div>
+
+<div class="card">
+  <h2>Resultado</h2>
+  <div class="stats">
+    <div class="stat"><b id="rBox">0</b><span>caixas</span></div>
+    <div class="stat"><b id="rPcs">0</b><span>peças (c/ perda)</span></div>
+    <div class="stat"><b id="rArea">0</b><span>m² do piso</span></div>
+  </div>
+  <div class="good" id="rTxt"></div>
+  <div id="rMoney" class="note"></div>
+  <p class="note" id="rCmp"></p>
+  <button class="btn full" id="pAdd" style="margin-top:10px">Adicionar ao orçamento</button>
+</div>
+</section>
+
+<section id="parede" hidden>
+<div class="card">
+  <h2>Parede ou cômodo</h2>
+  <div class="grid row">
+    <label>O que medir<select id="wModo"><option value="uma">Uma parede</option><option value="com">Cômodo (4 paredes)</option></select></label>
+    <label>Altura (m)<input id="wH" inputmode="decimal" value="2,60"></label>
+  </div>
+  <div class="grid row">
+    <label id="wALbl">Largura da parede (m)<input id="wA" inputmode="decimal" value="4,60"></label>
+    <label id="wBLbl" hidden>Outro lado (m)<input id="wB" inputmode="decimal" value="3,70"></label>
+  </div>
+</div>
+<div class="card">
+  <h2>Portas e janelas</h2>
+  <div class="grid3 row">
+    <label>Largura (m)<input id="oL" inputmode="decimal" value="0,80"></label>
+    <label>Altura (m)<input id="oA" inputmode="decimal" value="2,10"></label>
+    <label>Qtd<input id="oQ" inputmode="numeric" value="1"></label>
+  </div>
+  <button class="btn alt full" id="oAdd">+ Descontar abertura</button>
+  <ul class="list" id="oList"></ul>
+</div>
+<div class="card">
+  <h2>Revestimento (opcional)</h2>
+  <div class="grid3 row">
+    <label>m² por caixa<input id="wBox" inputmode="decimal" value="2,00"></label>
+    <label>Preço (R$/m²)<input id="wPreco" inputmode="decimal" placeholder="opcional"></label>
+    <label>Perda (%)<input id="wPerda" inputmode="decimal" value="10"></label>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="wBruta">0</b><span>m² brutos</span></div>
+    <div class="stat"><b id="wLiq">0</b><span>m² líquidos</span></div>
+    <div class="stat"><b id="wCx">0</b><span>caixas</span></div>
+  </div>
+  <div class="grid">
+    <button class="btn full" id="wAdd">Adicionar ao orçamento</button>
+    <button class="btn alt full" id="wPaint">Usar na pintura →</button>
+  </div>
+</div>
+</section>
+
+<section id="forro" hidden>
+<div class="card">
+  <h2>Forro</h2>
+  <div class="grid row">
+    <label>Largura do cômodo (m)<input id="fA" inputmode="decimal" value="4,60"></label>
+    <label>Comprimento (m)<input id="fB" inputmode="decimal" value="3,70"></label>
+  </div>
+  <div class="grid row">
+    <label>Tipo de forro
+      <select id="fTipo">
+        <option value="pvc">PVC (régua 20 cm × 6 m)</option>
+        <option value="gesso">Gesso acartonado (placa 1,20 × 1,80 m)</option>
+        <option value="mod">Modular 60 × 60 cm</option>
+      </select></label>
+    <label>Perda (%)<input id="fP" inputmode="decimal" value="10"></label>
+  </div>
+  <div class="grid row">
+    <label>Preço da peça (R$)<input id="fPreco" inputmode="decimal" placeholder="opcional"></label>
+    <label>Preço do acabamento (R$/barra)<input id="fPerf" inputmode="decimal" placeholder="opcional"></label>
+  </div>
+  <div id="fEstr" hidden>
+    <h3 style="font-size:18px;margin:6px 0 8px">Estrutura do gesso (consumo por m²)</h3>
+    <div class="grid3 row">
+      <label>Perfil (m/m²)<input id="eP" inputmode="decimal" value="2,5"></label>
+      <label>Pendural (un/m²)<input id="eD" inputmode="decimal" value="1,2"></label>
+      <label>Parafuso (un/m²)<input id="eS" inputmode="decimal" value="20"></label>
+    </div>
+    <label class="row">Massa para juntas (kg/m²)<input id="eM" inputmode="decimal" value="0,5"></label>
+    <p class="note">Consumos padrão aproximados. Ajuste conforme o fabricante e o projeto.</p>
+  </div>
+  <p class="note" id="fNote"></p>
+</div>
+<div class="card">
+  <h2>Resultado</h2>
+  <div class="stats">
+    <div class="stat"><b id="fArea">0</b><span>m² de forro</span></div>
+    <div class="stat"><b id="fQtd">0</b><span id="fUn">peças</span></div>
+    <div class="stat"><b id="fAcab">0</b><span>barras acabam.</span></div>
+  </div>
+  <div class="good" id="fTxt"></div>
+  <p class="note" id="fMoney"></p>
+  <button class="btn full" id="fAdd" style="margin-top:10px">Adicionar ao orçamento</button>
+</div>
+</section>
+
+<section id="tinta" hidden>
+<div class="card">
+  <h2>Tinta</h2>
+  <div class="grid row">
+    <label>Área das paredes (m²)<input id="tA" inputmode="decimal" placeholder="ex.: 30"></label>
+    <label>Área do teto (m²)<input id="tT" inputmode="decimal" placeholder="opcional"></label>
+  </div>
+  <div class="grid3 row">
+    <label>Demãos<input id="tD" inputmode="numeric" value="2"></label>
+    <label>Rendimento (m²/L)<input id="tR" inputmode="decimal" value="10"></label>
+    <label>Sobra (%)<input id="tP" inputmode="decimal" value="10"></label>
+  </div>
+  <div class="grid3 row">
+    <label>Lata 18 L (R$)<input id="c18" inputmode="decimal" placeholder="opcional"></label>
+    <label>Galão 3,6 L (R$)<input id="c36" inputmode="decimal" placeholder="opcional"></label>
+    <label>Quarto 0,9 L (R$)<input id="c09" inputmode="decimal" placeholder="opcional"></label>
+  </div>
+  <p class="note">O rendimento varia por marca e acabamento. Confira na lata da tinta que o cliente vai usar.</p>
+</div>
+<div class="card">
+  <h2>Resultado</h2>
+  <div class="stats">
+    <div class="stat"><b id="tL">0</b><span>litros</span></div>
+    <div class="stat"><b id="tAr">0</b><span>m² totais</span></div>
+    <div class="stat"><b id="tV">–</b><span>valor</span></div>
+  </div>
+  <div class="good" id="tTxt">Informe a área para calcular.</div>
+  <button class="btn full" id="tAdd">Adicionar ao orçamento</button>
+</div>
+</section>
+
+<section id="orc" hidden>
+<div class="card">
+  <h2>Orçamento</h2>
+  <div class="grid row">
+    <label>Seu nome ou empresa<input id="meu" placeholder="ex.: João Pisos"></label>
+    <label>Cliente<input id="cli" placeholder="nome do cliente"></label>
+  </div>
+  <label class="row">WhatsApp do cliente (com DDD, opcional)<input id="tel" inputmode="tel" placeholder="85999999999"></label>
+  <ul class="list" id="iList"></ul>
+  <div class="row" style="margin-top:10px"><label>Mão de obra / serviço extra (R$)<input id="mao" inputmode="decimal" placeholder="0,00"></label></div>
+  <div class="total"><span>Total</span><span id="tot">R$ 0,00</span></div>
+</div>
+<div class="card">
+  <h2>Mensagem pronta</h2>
+  <textarea id="msg" readonly></textarea>
+  <div class="grid" style="margin-top:10px">
+    <a class="btn full" id="wa" href="#" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+    <button class="btn alt full" id="copy">Copiar texto</button>
+  </div>
+  <p class="note" id="cpNote"></p>
+  <button class="btn alt full" id="clear" style="margin-top:8px">Limpar orçamento</button>
+</div>
+</section>
+
+<p class="note" style="text-align:center">Resultados são estimativas de referência. A conferência final é feita na obra.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:0};
+const f2=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=x=>'R$ '+f2(x);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let items=[],ops=[],wallNet=0,last={};
+try{const s=JSON.parse(localStorage.getItem('mc')||'{}');items=s.items||[];['meu','cli','tel','mao'].forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
+function save(){try{localStorage.setItem('mc',JSON.stringify({items,meu:$('meu').value,cli:$('cli').value,tel:$('tel').value,mao:$('mao').value}))}catch(e){}}
+
+/* abas */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==b.dataset.t);
+  window.scrollTo(0,0);
+});
+const go=t=>document.querySelector('#tabs button[data-t='+t+']').click();
+
+/* PISO */
+const BOX={'45x45':2.0,'60x60':2.16,'70x70':1.96,'80x80':1.92,'90x90':2.43,'60x120':2.16,'120x120':2.88};
+const mod=(a,p)=>((a%p)+p)%p;
+function bounds(L,P,o){const b=[0];for(let x=o;x<L-1e-4;x+=P){if(x>1e-4)b.push(x)}b.push(L);return b}
+function offs(L,P,m){return m==='wall'?0:m==='piece'?mod(L/2-P/2,P):mod(L/2,P)}
+function axis(L,P,m,thr){
+  const b=bounds(L,P,offs(L,P,m)),segs=[];
+  for(let i=1;i<b.length;i++)segs.push(b[i]-b[i-1]);
+  const cuts=segs.filter(s=>s<P-1e-3);
+  const cutEnds=[];
+  if(segs[0]<P-1e-3)cutEnds.push(segs[0]);
+  if(segs.length>1&&segs[segs.length-1]<P-1e-3)cutEnds.push(segs[segs.length-1]);
+  const min=cutEnds.length?Math.min(...cutEnds):P;
+  const st=min>=P-1e-3?'ok0':min>=thr?'ok':'bad';
+  return{b,segs,min,st,n:segs.length,cuts:cutEnds}
+}
+const MODES={wall:'Pela parede',piece:'Centro da peça',joint:'Centro da junta'};
+const badge=(a)=>a.st==='ok0'?'<span class="badge ok">sem recorte</span>':a.st==='ok'?'<span class="badge ok">corte de '+Math.round(a.min*100)+' cm</span>':'<span class="badge bad">filete de '+Math.round(a.min*100)+' cm</span>';
+function pickBest(L,P,thr,pref){
+  if(pref!=='auto')return pref;
+  let best='wall',bs=-1;
+  for(const m of ['wall','piece','joint']){const a=axis(L,P,m,thr);if(a.min>bs+1e-6){bs=a.min;best=m}}
+  return best;
+}
+function calcPiso(){
+  const [ta,tb]=$('pTam').value.split('x').map(Number);
+  const gira=$('pGira').checked, a=(gira?tb:ta)/100, b=(gira?ta:tb)/100, j=num('pJ')/1000;
+  const Pa=a+j,Pb=b+j,L1=num('pL'),L2=num('pC'),thr=num('pMin')/100;
+  if(L1<=0||L2<=0){return}
+  const m1=pickBest(L1,Pa,thr,$('m1').value),m2=pickBest(L2,Pb,thr,$('m2').value);
+  const A1=axis(L1,Pa,m1,thr),A2=axis(L2,Pb,m2,thr);
+  /* tabela de opções */
+  let h='';
+  [['Largura',L1,Pa,m1],['Comprimento',L2,Pb,m2]].forEach(([nm,L,P,sel])=>{
+    h+='<table><tr><th>'+nm+'</th><th>Resultado</th></tr>';
+    for(const m of ['wall','piece','joint']){const r=axis(L,P,m,thr);h+='<tr><td>'+(m===sel?'<b>✓ '+MODES[m]+'</b>':MODES[m])+'</td><td>'+badge(r)+'</td></tr>'}
+    h+='</table>';
+  });
+  $('pOpts').innerHTML=h;
+  /* desenho */
+  const S=320/Math.max(L1,L2),W=L1*S,H=L2*S;let svg='<svg viewBox="-6 -6 '+(W+12)+' '+(H+12)+'" role="img" aria-label="Paginação do piso">';
+  let full=0,cut=0,filete=0;
+  for(let i=0;i<A1.n;i++)for(let k=0;k<A2.n;k++){
+    const w=A1.segs[i],hh=A2.segs[k],isCut=w<Pa-1e-3||hh<Pb-1e-3;
+    const small=(w<Pa-1e-3&&w<thr)||(hh<Pb-1e-3&&hh<thr);
+    if(!isCut)full++;else if(small)filete++;else cut++;
+    const x=A1.b[i]*S,y=A2.b[k]*S;
+    svg+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(w*S).toFixed(1)+'" height="'+(hh*S).toFixed(1)+'" fill="'+(small?'#d23a2a':isCut?'#e8a33d':'#e9e3d6')+'" fill-opacity="'+(small?.75:isCut?.8:1)+'" stroke="#9a8f7c" stroke-width=".8"/>';
+  }
+  svg+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="none" stroke="#1e3a52" stroke-width="3"/></svg>';
+  $('pSvg').innerHTML=svg;
+  /* quantidades */
+  const pcs=A1.n*A2.n,pcsP=Math.ceil(pcs*(1+num('pPerda')/100));
+  const box=num('pBox')||0,perBox=box>0?Math.max(1,Math.round(box/(ta*tb/10000))):0;
+  const caixas=perBox?Math.ceil(pcsP/perBox):0,area=L1*L2;
+  $('rBox').textContent=caixas;$('rPcs').textContent=pcsP;$('rArea').textContent=f2(area);
+  const txt=(A1.st==='bad'||A2.st==='bad')?'Atenção: em '+(A1.st==='bad'&&A2.st==='bad'?'os dois sentidos':A1.st==='bad'?'largura':'comprimento')+' sobra filete. Teste outro ponto de partida.':'Sem filete: o menor recorte fica em '+Math.round(Math.min(A1.min,A2.min)*100)+' cm. '+(perBox?'Cada caixa tem cerca de '+perBox+' peças.':'');
+  $('rTxt').textContent=txt;$('rTxt').style.borderColor=txt.startsWith('Atenção')?'var(--red)':'var(--green)';
+  const preco=num('pPreco'),serv=num('pServ'),mat=caixas*box*preco,svc=area*serv;
+  $('rMoney').textContent=(preco||serv)?('Material: '+money(mat)+(serv?'  ·  Assentamento: '+money(svc):'')):'Informe o preço por m² para ver o valor.';
+  const byArea=Math.ceil(area*1.10/(box||1));
+  $('rCmp').textContent='Pela conta rápida (área + 10%) daria '+(box?byArea+' caixas':'–')+'. Aqui a contagem é peça por peça, pela paginação.';
+  last.piso={desc:'Piso '+$('pTam').value+' cm, '+f2(L1)+' × '+f2(L2)+' m: '+caixas+' caixas ('+MODES[m1]+' / '+MODES[m2]+')',mat,svc,preco,serv,caixas,area};
+}
+$('pTam').onchange=()=>{$('pBox').value=String(BOX[$('pTam').value]).replace('.',',');calcPiso()};
+['pL','pC','pBox','pJ','pMin','pPerda','pPreco','pServ','pGira','m1','m2'].forEach(i=>$(i).addEventListener('input',calcPiso));
+$('pGira').addEventListener('change',calcPiso);
+$('m1').onchange=$('m2').onchange=calcPiso;
+$('pAdd').onclick=()=>{const p=last.piso;if(!p||!p.caixas)return;
+  items.push({desc:p.desc.replace(/: \d+ caixas.*$/,'')+': '+p.caixas+' caixas'+(p.preco?'':' (sem preço)'),valor:p.mat});
+  if(p.svc>0)items.push({desc:'Assentamento do piso ('+f2(p.area)+' m²)',valor:p.svc});
+  renderOrc();go('orc')};
+
+/* PAREDE */
+function renderOps(){$('oList').innerHTML=ops.map((o,i)=>'<li><span>'+o.q+' × '+f2(o.l)+' × '+f2(o.a)+' m = '+f2(o.l*o.a*o.q)+' m²</span><button class="x" data-i="'+i+'" aria-label="Remover">×</button></li>').join('');
+  $('oList').querySelectorAll('.x').forEach(b=>b.onclick=()=>{ops.splice(+b.dataset.i,1);renderOps();calcParede()})}
+$('oAdd').onclick=()=>{const l=num('oL'),a=num('oA'),q=Math.max(1,Math.round(num('oQ')));if(l>0&&a>0){ops.push({l,a,q});renderOps();calcParede()}};
+function calcParede(){
+  const com=$('wModo').value==='com';$('wBLbl').hidden=!com;
+  $('wALbl').firstChild.textContent=com?'Largura do cômodo (m)':'Largura da parede (m)';
+  const per=com?2*(num('wA')+num('wB')):num('wA'),bruta=per*num('wH');
+  const ab=ops.reduce((s,o)=>s+o.l*o.a*o.q,0),liq=Math.max(0,bruta-ab);wallNet=liq;
+  const box=num('wBox'),cx=box>0?Math.ceil(liq*(1+num('wPerda')/100)/box):0;
+  $('wBruta').textContent=f2(bruta);$('wLiq').textContent=f2(liq);$('wCx').textContent=cx;
+  last.parede={liq,cx,valor:cx*box*num('wPreco'),preco:num('wPreco'),com};
+}
+['wModo','wH','wA','wB','wBox','wPreco','wPerda'].forEach(i=>$(i).addEventListener('input',calcParede));
+$('wAdd').onclick=()=>{const p=last.parede;if(!p||!p.cx)return;items.push({desc:'Revestimento de parede ('+f2(p.liq)+' m² líquidos): '+p.cx+' caixas'+(p.preco?'':' (sem preço)'),valor:p.valor});renderOrc();go('orc')};
+$('wPaint').onclick=()=>{$('tA').value=f2(wallNet).replace('.','');calcTinta();go('tinta')};
+
+/* FORRO */
+const FORRO={
+  pvc:{nome:'Forro de PVC',m2:0.2*6,un:'réguas',acab:6,acabNome:'roda-forro (barra 6 m)',nota:'Réguas de 20 cm × 6 m (1,20 m² cada). Confira a medida da régua que você compra, pois varia por fabricante.'},
+  gesso:{nome:'Forro de gesso acartonado',m2:1.2*1.8,un:'placas',acab:3,acabNome:'cantoneira/perfil (barra 3 m)',nota:'Placas de 1,20 × 1,80 m (2,16 m²). A estrutura (perfis e pendurais) entra à parte.'},
+  mod:{nome:'Forro modular 60×60',m2:0.36,un:'placas',acab:3,acabNome:'perfil de borda (barra 3 m)',nota:'Placas de 60 × 60 cm (0,36 m²), apoiadas em perfis. Perfis T e pendurais entram à parte.'}
+};
+function calcForro(){
+  const t=FORRO[$('fTipo').value],A=num('fA'),B=num('fB'),area=A*B,per=2*(A+B);
+  const q=area>0?Math.ceil(area*(1+num('fP')/100)/t.m2):0,ab=area>0?Math.ceil(per/t.acab):0;
+  $('fArea').textContent=f2(area);$('fQtd').textContent=q;$('fUn').textContent=t.un;$('fAcab').textContent=ab;
+  $('fNote').textContent=t.nota;
+  $('fTxt').textContent=area>0?q+' '+t.un+' para '+f2(area)+' m² (já com '+num('fP')+'% de perda) e '+ab+' barras de '+t.acabNome+' ('+f2(per)+' m de perímetro).':'Informe as medidas do cômodo.';
+  const g=$('fTipo').value==='gesso';$('fEstr').hidden=!g;
+  let estr='',estrD='';
+  if(g&&area>0){
+    const perf=Math.ceil(area*num('eP')/3),pend=Math.ceil(area*num('eD')),parf=Math.ceil(area*num('eS')),massa=Math.ceil(area*num('eM'));
+    estr=' Estrutura: '+perf+' barras de perfil (3 m), '+pend+' pendurais, '+parf+' parafusos e '+massa+' kg de massa.';
+    estrD=' + estrutura ('+perf+' perfis, '+pend+' pendurais, '+parf+' parafusos, '+massa+' kg de massa)';
+    $('fTxt').textContent+=estr;
+  }
+  const pm=q*num('fPreco'),pa=ab*num('fPerf');
+  $('fMoney').textContent=(num('fPreco')||num('fPerf'))?'Forro: '+money(pm)+'  ·  Acabamento: '+money(pa)+'  ·  Total: '+money(pm+pa):'Informe os preços para ver o valor.';
+  last.forro={desc:t.nome+', '+f2(A)+' × '+f2(B)+' m: '+q+' '+t.un+' + '+ab+' barras de acabamento'+estrD+((num('fPreco')||num('fPerf'))?'':' (sem preço)'),valor:pm+pa,q};
+}
+['fA','fB','fTipo','fP','fPreco','fPerf','eP','eD','eS','eM'].forEach(i=>$(i).addEventListener('input',calcForro));
+$('fAdd').onclick=()=>{if(!last.forro||!last.forro.q)return;items.push({desc:last.forro.desc,valor:last.forro.valor});renderOrc();go('orc')};
+
+/* TINTA */
+function calcTinta(){
+  const ar=num('tA')+num('tT'),d=Math.max(1,num('tD')),r=num('tR')||10;
+  const lit=ar>0?ar*d/r*(1+num('tP')/100):0;
+  $('tL').textContent=f2(lit);$('tAr').textContent=f2(ar);
+  if(lit<=0){$('tTxt').textContent='Informe a área para calcular.';$('tV').textContent='–';last.tinta=null;return}
+  const pr={18:num('c18'),3.6:num('c36'),0.9:num('c09')},hasP=pr[18]||pr[3.6]||pr[0.9];
+  let best=null;
+  for(let a=0;a<=Math.ceil(lit/18)+1;a++)for(let b=0;b<=6;b++)for(let c=0;c<=6;c++){
+    const vol=a*18+b*3.6+c*0.9;if(vol<lit-1e-9)continue;
+    const cost=hasP?a*pr[18]+b*pr[3.6]+c*pr[0.9]:0;
+    const key=hasP?cost*1000+vol:vol*1000+(a+b+c);
+    if(!best||key<best.key)best={a,b,c,vol,cost,key};
+  }
+  const parts=[];if(best.a)parts.push(best.a+' lata'+(best.a>1?'s':'')+' de 18 L');if(best.b)parts.push(best.b+' galão'+(best.b>1?'ões':'')+' de 3,6 L');if(best.c)parts.push(best.c+' quarto'+(best.c>1?'s':'')+' de 0,9 L');
+  const txt=parts.join(' + ');
+  $('tTxt').textContent='Compre: '+txt+' ('+f2(best.vol)+' L no total).';
+  $('tV').textContent=hasP?money(best.cost):'–';
+  last.tinta={desc:'Tinta: '+txt+' ('+f2(ar)+' m², '+d+' demãos)',valor:best.cost};
+}
+['tA','tT','tD','tR','tP','c18','c36','c09'].forEach(i=>$(i).addEventListener('input',calcTinta));
+$('tAdd').onclick=()=>{if(!last.tinta)return;items.push(last.tinta);renderOrc();go('orc')};
+
+/* ORÇAMENTO */
+function renderOrc(){
+  $('cnt').textContent=items.length;
+  $('iList').innerHTML=items.length?items.map((it,i)=>'<li><span>'+esc(it.desc)+'</span><span style="white-space:nowrap">'+(it.valor?money(it.valor):'–')+'<button class="x" data-i="'+i+'" aria-label="Remover">×</button></span></li>').join(''):'<li style="color:var(--mut)">Nenhum item ainda. Calcule nas outras abas e adicione aqui.</li>';
+  $('iList').querySelectorAll('.x').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.i,1);renderOrc()});
+  const tot=items.reduce((s,i)=>s+(i.valor||0),0)+num('mao');
+  $('tot').textContent=money(tot);
+  let m='*Orçamento'+($('cli').value?' para '+$('cli').value:'')+'*\n';
+  if($('meu').value)m+='De: '+$('meu').value+'\n';
+  m+='\n';items.forEach(i=>m+='• '+i.desc+(i.valor?' — '+money(i.valor):'')+'\n');
+  if(num('mao'))m+='• Mão de obra / serviço — '+money(num('mao'))+'\n';
+  m+='\n*Total: '+money(tot)+'*\n\nValores de referência, sujeitos à conferência das medidas na obra.';
+  $('msg').value=items.length?m:'';
+  const t=$('tel').value.replace(/\D/g,'');
+  $('wa').href='https://wa.me/'+(t?(t.length<=11?'55'+t:t):'')+'?text='+encodeURIComponent(m);
+  save();
+}
+['meu','cli','tel','mao'].forEach(i=>$(i).addEventListener('input',renderOrc));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('cpNote').textContent='Texto copiado.'}catch(e){$('msg').removeAttribute('readonly');$('msg').select();$('cpNote').textContent='Selecionei o texto: use "Copiar" do seu celular.'}};
+$('clear').onclick=()=>{if($('clear').dataset.s){items=[];$('clear').dataset.s='';$('clear').textContent='Limpar orçamento';renderOrc()}else{$('clear').dataset.s='1';$('clear').textContent='Toque de novo para confirmar'}};
+
+calcPiso();calcParede();calcForro();calcTinta();renderOrc();
+</script>
+</body>
+</html>
